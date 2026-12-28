@@ -31,7 +31,6 @@
       align-items: center;
     }
 
-    /* Header / Logo */
     .navbar {
       width: 100%;
       background: var(--card);
@@ -66,7 +65,6 @@
       justify-content: center;
     }
 
-    /* Main Container */
     .container {
       width: 100%;
       max-width: 520px;
@@ -77,14 +75,12 @@
       padding-bottom: 40px;
     }
 
-    /* Cover Banner */
     .banner {
       height: 140px;
       background: linear-gradient(135deg, #00aff0 0%, #0077b6 100%);
       position: relative;
     }
 
-    /* Profile Header */
     .profile-section {
       padding: 0 20px 18px;
       border-bottom: 1px solid var(--border);
@@ -145,7 +141,6 @@
       color: #333;
     }
 
-    /* Locked Gallery */
     .gallery-header {
       padding: 14px 20px 10px;
       font-size: 13px;
@@ -186,7 +181,6 @@
       transform: scale(1.28);
     }
 
-    /* Distinct blurred color tones so the 6 cards look varied */
     .bg-1 { background: linear-gradient(160deg, #ff9a9e 0%, #2c3e50 100%); }
     .bg-2 { background: linear-gradient(160deg, #4facfe 0%, #1a1a2e 100%); }
     .bg-3 { background: linear-gradient(160deg, #f6d365 0%, #3a1c71 100%); }
@@ -212,7 +206,6 @@
       opacity: 0.9;
     }
 
-    /* Registration Card */
     .register-box {
       margin: 22px 20px 0;
       padding: 20px;
@@ -285,7 +278,6 @@
       text-align: center;
     }
 
-    /* Prank Reveal Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -345,7 +337,6 @@
 </head>
 <body>
 
-  <!-- Barra superior con el logo de Only -->
   <header class="navbar">
     <a href="#" class="logo">
       <span class="logo-badge">
@@ -359,13 +350,10 @@
   </header>
 
   <main class="container">
-    <!-- Banner -->
     <div class="banner"></div>
 
-    <!-- Perfil -->
     <section class="profile-section">
       <div class="avatar-wrap">
-        <!-- CAMBIA AQUÍ EL NOMBRE DE TU FOTO EN GITHUB -->
         <img
           src="foto-perfil.jpg"
           alt="Bryan Lugo"
@@ -387,7 +375,6 @@
       <p class="profile-bio">Contenido exclusivo privado. Regístrate abajo para desbloquear todas las publicaciones.</p>
     </section>
 
-    <!-- Galería de 6 imágenes desenfocadas con candado -->
     <div class="gallery-header">
       <span>6 Publicaciones</span>
       <span>Contenido bloqueado</span>
@@ -438,7 +425,6 @@
       </div>
     </section>
 
-    <!-- Formulario básico de registro (100% simulado) -->
     <section class="register-box" id="registerSection">
       <h2>Desbloquear publicaciones</h2>
       <p>Para ver las 6 fotos exclusivas de <strong>@im_bryan140</strong>, realiza un registro básico gratuito.</p>
@@ -448,7 +434,7 @@
           <input type="text" id="userName" placeholder="Tu nombre o apodo" required />
         </div>
         <div class="form-group">
-          <input type="text" id="userContact" placeholder="Correo electrónico o usuario" required />
+          <input type="email" id="userContact" placeholder="Correo electrónico" required />
         </div>
         <button type="submit" class="btn-submit">Registrarse y desbloquear</button>
       </form>
@@ -456,7 +442,6 @@
     </section>
   </main>
 
-  <!-- Ventana de revelación de la broma -->
   <div class="modal-overlay" id="prankModal">
     <div class="modal-card">
       <div class="emoji">🤡🤣</div>
@@ -465,29 +450,57 @@
     </div>
   </div>
 
-  <script>
-    const form = document.getElementById('unlockForm');
-    const modal = document.getElementById('prankModal');
-    const nameInput = document.getElementById('userName');
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    function focusForm() {
-      document.getElementById('registerSection').scrollIntoView({ behavior: 'smooth' });
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWw2Y1dfu2Aa4MYspEurMcP-nfODFC3h0",
+      authDomain: "registros-onlyfans.firebaseapp.com",
+      projectId: "registros-onlyfans",
+      storageBucket: "registros-onlyfans.firebasestorage.app",
+      messagingSenderId: "906620411965",
+      appId: "1:906620411965:web:dee94162028218eadb0a54"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("unlockForm");
+    const modal = document.getElementById("prankModal");
+    const nameInput = document.getElementById("userName");
+    const emailInput = document.getElementById("userContact");
+
+    window.focusForm = function () {
+      document.getElementById("registerSection").scrollIntoView({ behavior: "smooth" });
       setTimeout(() => nameInput.focus(), 350);
-    }
+    };
 
-    form.addEventListener('submit', function (e) {
+    window.closeModal = function () {
+      modal.classList.remove("active");
+    };
+
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      // 100% local: no envía ni guarda datos en ningún servidor
-      modal.classList.add('active');
+      const nombre = nameInput.value.trim();
+      const correo = emailInput.value.trim();
+
+      try {
+        await addDoc(collection(db, "registros_only"), {
+          nombre,
+          correo,
+          fecha: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Error al guardar registro:", err);
+      }
+
+      modal.classList.add("active");
       form.reset();
     });
 
-    function closeModal() {
-      modal.classList.remove('active');
-    }
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) window.closeModal();
     });
   </script>
 </body>
