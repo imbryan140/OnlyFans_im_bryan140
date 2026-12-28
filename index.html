@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bryan Lugo (@im_bryan140) | Only</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --primary: #00aff0;
+      --primary-dark: #0091c7;
+      --text: #1c1e21;
+      --muted: #65676b;
+      --border: #e4e6eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header / Logo */
+    .navbar {
+      width: 100%;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      min-height: calc(100vh - 57px);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding-bottom: 40px;
+    }
+
+    /* Cover Banner */
+    .banner {
+      height: 140px;
+      background: linear-gradient(135deg, #00aff0 0%, #0077b6 100%);
+      position: relative;
+    }
+
+    /* Profile Header */
+    .profile-section {
+      padding: 0 20px 18px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .avatar-wrap {
+      margin-top: -50px;
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--card);
+      background: #dfe3e8;
+      display: block;
+    }
+
+    .online-dot {
+      width: 16px;
+      height: 16px;
+      background: #31a24c;
+      border: 3px solid var(--card);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 6px;
+      right: 4px;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verified {
+      color: var(--primary);
+      display: inline-flex;
+    }
+
+    .profile-handle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .profile-bio {
+      font-size: 14px;
+      margin-top: 10px;
+      line-height: 1.4;
+      color: #333;
+    }
+
+    /* Locked Gallery */
+    .gallery-header {
+      padding: 14px 20px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 0 20px;
+    }
+
+    .locked-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1c1e21;
+      cursor: pointer;
+    }
+
+    .locked-bg {
+      width: 100%;
+      height: 100%;
+      filter: blur(14px);
+      transform: scale(1.2);
+      transition: transform 0.25s ease;
+    }
+
+    .locked-card:hover .locked-bg {
+      transform: scale(1.28);
+    }
+
+    /* Distinct blurred color tones so the 6 cards look varied */
+    .bg-1 { background: linear-gradient(160deg, #ff9a9e 0%, #2c3e50 100%); }
+    .bg-2 { background: linear-gradient(160deg, #4facfe 0%, #1a1a2e 100%); }
+    .bg-3 { background: linear-gradient(160deg, #f6d365 0%, #3a1c71 100%); }
+    .bg-4 { background: linear-gradient(160deg, #a18cd1 0%, #1f1c2c 100%); }
+    .bg-5 { background: linear-gradient(160deg, #84fab0 0%, #0f2027 100%); }
+    .bg-6 { background: linear-gradient(160deg, #ffecd2 0%, #232526 100%); }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      gap: 6px;
+    }
+
+    .lock-overlay span {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* Registration Card */
+    .register-box {
+      margin: 22px 20px 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fafbfc;
+    }
+
+    .register-box h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .register-box p {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Prank Reveal Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .emoji {
+      font-size: 52px;
+      margin-bottom: 12px;
+    }
+
+    .modal-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .btn-close {
+      padding: 11px 28px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior con el logo de Only -->
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </span>
+      Only
+    </a>
+  </header>
+
+  <main class="container">
+    <!-- Banner -->
+    <div class="banner"></div>
+
+    <!-- Perfil -->
+    <section class="profile-section">
+      <div class="avatar-wrap">
+        <!-- CAMBIA AQUÍ EL NOMBRE DE TU FOTO EN GITHUB -->
+        <img
+          src="foto-perfil.jpg"
+          alt="Bryan Lugo"
+          class="avatar"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2300aff0%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2238%22 font-family=%22sans-serif%22 font-weight=%22bold%22>BL</text></svg>'"
+        />
+        <span class="online-dot" title="En línea"></span>
+      </div>
+
+      <h1 class="profile-name">
+        Bryan Lugo
+        <span class="verified" title="Verificado">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 2.2 3.6-.3 1.4 3.4 3.1 1.9-.9 3.5.9 3.5-3.1 1.9-1.4 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.4-3.4-3.1-1.9.9-3.5-.9-3.5 3.1-1.9 1.4-3.4 3.6.3L12 2zm-1.1 13.7l5.3-5.3-1.4-1.4-3.9 3.9-1.8-1.8-1.4 1.4 3.2 3.2z"/>
+          </svg>
+        </span>
+      </h1>
+      <p class="profile-handle">@im_bryan140</p>
+      <p class="profile-bio">Contenido exclusivo privado. Regístrate abajo para desbloquear todas las publicaciones.</p>
+    </section>
+
+    <!-- Galería de 6 imágenes desenfocadas con candado -->
+    <div class="gallery-header">
+      <span>6 Publicaciones</span>
+      <span>Contenido bloqueado</span>
+    </div>
+
+    <section class="grid" id="gallery">
+      <div class="locked-card" onclick="focusForm()">
+        <div class="locked-bg bg-1"></div>
+        <div class="lock-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloqueado</span>
+        </div>
+      </div>
+      <div class="locked-card" onclick="focusForm()">
+        <div class="locked-bg bg-2"></div>
+        <div class="lock-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloqueado</span>
+        </div>
+      </div>
+      <div class="locked-card" onclick="focusForm()">
+        <div class="locked-bg bg-3"></div>
+        <div class="lock-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloqueado</span>
+        </div>
+      </div>
+      <div class="locked-card" onclick="focusForm()">
+        <div class="locked-bg bg-4"></div>
+        <div class="lock-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloqueado</span>
+        </div>
+      </div>
+      <div class="locked-card" onclick="focusForm()">
+        <div class="locked-bg bg-5"></div>
+        <div class="lock-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloqueado</span>
+        </div>
+      </div>
+      <div class="locked-card" onclick="focusForm()">
+        <div class="locked-bg bg-6"></div>
+        <div class="lock-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloqueado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario básico de registro (100% simulado) -->
+    <section class="register-box" id="registerSection">
+      <h2>Desbloquear publicaciones</h2>
+      <p>Para ver las 6 fotos exclusivas de <strong>@im_bryan140</strong>, realiza un registro básico gratuito.</p>
+
+      <form id="unlockForm">
+        <div class="form-group">
+          <input type="text" id="userName" placeholder="Tu nombre o apodo" required />
+        </div>
+        <div class="form-group">
+          <input type="text" id="userContact" placeholder="Correo electrónico o usuario" required />
+        </div>
+        <button type="submit" class="btn-submit">Registrarse y desbloquear</button>
+      </form>
+      <p class="form-note">Acceso inmediato • Sin tarjeta requerida</p>
+    </section>
+  </main>
+
+  <!-- Ventana de revelación de la broma -->
+  <div class="modal-overlay" id="prankModal">
+    <div class="modal-card">
+      <div class="emoji">🤡🤣</div>
+      <h3>Feliz dia de los inocentes, pero ¿Te interesa ver? JAJAJAJAJA</h3>
+      <button class="btn-close" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('unlockForm');
+    const modal = document.getElementById('prankModal');
+    const nameInput = document.getElementById('userName');
+
+    function focusForm() {
+      document.getElementById('registerSection').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => nameInput.focus(), 350);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // 100% local: no envía ni guarda datos en ningún servidor
+      modal.classList.add('active');
+      form.reset();
+    });
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
